@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Concrete Strength Predictor</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f5;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Concrete Strength Predictor</h1>
+
+    <p>Enter concrete ingredient quantities to predict compressive strength.</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/predict" method="POST">
+
+        <input type="number" step="any" name="cement" placeholder="Cement" min="0" required>
+
+        <input type="number" step="any" name="slag" placeholder="Blast Furnace Slag" min="0" required>
+
+        <input type="number" step="any" name="fly_ash" placeholder="Fly Ash" min="0" required>
+
+        <input type="number" step="any" name="water" placeholder="Water" min="0" required>
+
+        <input type="number" step="any" name="superplasticizer" placeholder="Superplasticizer" min="0" required>
+
+        <input type="number" step="any" name="coarse" placeholder="Coarse Aggregate" min="0" required>
+
+        <input type="number" step="any" name="fine" placeholder="Fine Aggregate" min="0" required>
+
+        <input type="number" step="any" name="age" placeholder="Age in Days" min="0" required>
+
+        <br><br>
+
+        <button type="submit">Predict Strength</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
